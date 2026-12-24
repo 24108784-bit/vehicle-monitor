@@ -12,6 +12,8 @@ python car.py CAR02
 ```
 Chạy khác máy: đặt biến môi trường `SERVER_HOST` (và `MONITOR_HOST` cho lệnh `direct`), mở cổng 9000, 9001, 9002, 9100.
 
+Giao diện web: `python web.py` (hoặc bấm đúp `chay_web.bat`), mở http://localhost:8080. `web.py` dùng tên `center` và cổng 9100 nên không chạy cùng `monitor.py center`.
+
 ## Kiến trúc
 | Cơ chế | Giao thức / cổng | Đặc điểm |
 |---|---|---|

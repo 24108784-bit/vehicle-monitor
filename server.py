@@ -40,6 +40,7 @@ class TCPHandler(socketserver.BaseRequestHandler):
                                          (m["car"], m["note"], time.ctime()))
                         db.commit()
                     print(f"[BẢO DƯỠNG] {m['car']}: {m['note']}")
+                    publish("maintenance", {"type": "maintenance", "car": m["car"], "text": m["note"]})
                     send(sock, {"type": "ack", "ticket": cur.lastrowid})
                 elif kind == "queue":
                     with lock:  # lưu xuống đĩa trước, sau đó mới thử giao
